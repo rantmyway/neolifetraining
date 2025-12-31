@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoLife Physical Therapy - Front Desk Training Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #001f3f 0%, #0084d1 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        nav button {
+            background: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #001f3f;
+            transition: all 0.3s;
+            margin-left: 1rem;
+        }
+
+        nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav button.active {
+            background: #ffc107;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            background: linear-gradient(135deg, #001f3f 0%, #0084d1 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .cover-logo {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cover-page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cover-page p {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .cover-line {
+            width: 100px;
+            height: 3px;
+            background: #ffc107;
+            margin: 2rem auto;
+        }
+
+        /* Section Styles */
+        section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        section.hidden {
+            display: none;
+        }
+
+        h2 {
+            color: #001f3f;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #0084d1;
+            padding-left: 1.5rem;
+        }
+
+        h3 {
+            color: #0084d1;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: #001f3f;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Script Boxes */
+        .script-box {
+            background: #f0f4f8;
+            border-left: 4px solid #0084d1;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        .script-box strong {
+            color: #001f3f;
+            font-style: normal;
+        }
+
+        .script-label {
+            background: #001f3f;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.7rem;
+            line-height: 1.7;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: #e8f4f8;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .checklist label {
+            display: block;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 0.7rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .callout strong {
+            color: #001f3f;
+        }
+
+        .key-point {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        /* Test Section */
+        .test-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+            border-left: 4px solid #0084d1;
+        }
+
+        .question-number {
+            color: #0084d1;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #001f3f;
+        }
+
+        .answer-option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .answer-option:hover {
+            border-color: #0084d1;
+            background: #f0f4f8;
+        }
+
+        .answer-option input[type="radio"] {
+            margin-right: 0.7rem;
+        }
+
+        .answer-option label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Test Results */
+        .results-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid #4caf50;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .results-box.failed {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-color: #f44336;
+        }
+
+        .results-box h3 {
+            font-size: 1.8rem;
+            color: #001f3f;
+            margin-bottom: 1rem;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin: 1rem 0;
+        }
+
+        .results-box.failed .score-display {
+            color: #f44336;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        table thead {
+            background: #001f3f;
+            color: white;
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #0084d1 0%, #001f3f 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 132, 209, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        /* Print Styles */
+        @media print {
+            nav { display: none; }
+            button { display: none; }
+            .hidden { display: block !important; }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            h2 { font-size: 1.5rem; }
+            .cover-page h1 { font-size: 1.8rem; }
+            nav { flex-direction: column; gap: 1rem; }
+            section { padding: 1.5rem; }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-section">
+            <div style="font-size: 2rem; color: #0084d1;">●</div>
+            <div class="logo-text">NeoLife PT</div>
+        </div>
+        <div class="nav-buttons">
+            <button onclick="showSection('cover')">Start</button>
+            <button onclick="showSection('intro')">Training</button>
+            <button onclick="showSection('scripts')">Scripts</button>
+            <button onclick="showSection('procedures')">Procedures</button>
+            <button onclick="showSection('test')">Test</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- COVER PAGE -->
+        <section id="cover">
+            <div class="cover-page">
+                <div class="cover-logo">●</div>
+                <h1>Front Desk Training Manual</h1>
+                <p><strong>Standard Operating Procedures & Best Practices</strong></p>
+                <div class="cover-line"></div>
+                <p style="margin-top: 2rem; font-size: 1.1rem;">NeoLife Physical Therapy & Wellness</p>
+                <p style="font-size: 0.95rem; opacity: 0.85;">Comprehensive guide for receptionist excellence</p>
+            </div>
+
+            <section style="margin-top: 2rem;">
+                <h2>Welcome to Your Training</h2>
+                <p>This manual provides comprehensive standard operating procedures (SOPs) for front desk receptionists at NeoLife Physical Therapy & Wellness. The front desk is the critical gateway for patient experience, revenue optimization, and clinical success.</p>
+                <div class="key-point">
+                    <strong>Your role directly impacts:</strong>
+                    <ul style="margin: 1rem 0 0 0;">
+                        <li><strong>Patient Satisfaction:</strong> Professional, warm first impressions establish trust</li>
+                        <li><strong>Revenue Cycle Health:</strong> Accurate financial discussions ensure timely collections</li>
+                        <li><strong>Patient Compliance:</strong> Clear expectations about appointments and payments drive attendance</li>
+                        <li><strong>Practice Efficiency:</strong> Organized procedures reduce staff stress and clinical delays</li>
+                    </ul>
+                </div>
+            </section>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section id="intro" class="hidden">
+            <h2>Core Responsibilities & Competencies</h2>
+            
+            <h3>Your Role in the Patient Journey</h3>
+            <p>As a front desk receptionist at NeoLife, you are responsible for:</p>
+            <ol>
+                <li><strong>First Contact Management</strong> – Phone inquiries, new patient intake, greeting in-person patients</li>
+                <li><strong>Scheduling</strong> – Initial evaluations, follow-up appointments, ensuring compliance</li>
+                <li><strong>Financial Transparency</strong> – Insurance verification, explaining patient responsibility upfront</li>
+                <li><strong>Retention Management</strong> – Handling cancellations, reducing no-shows, confirming appointments</li>
+                <li><strong>Documentation</strong> – Accurate entry of patient demographics, insurance, and contact information</li>
+                <li><strong>Problem-Solving</strong> – De-escalating concerns, knowing when to escalate to clinical or management staff</li>
+            </ol>
+
+            <h3>Key Competencies</h3>
+            <div class="checklist">
+                <strong>You will develop:</strong>
+                <label><input type="checkbox"> Professional Communication (clear, warm, confident tone)</label>
+                <label><input type="checkbox"> Empathy with Accountability (understanding barriers while maintaining expectations)</label>
+                <label><input type="checkbox"> Attention to Detail (accurate information entry and documentation)</label>
+                <label><input type="checkbox"> Time Management (balancing multiple tasks without sacrificing quality)</label>
+                <label><input type="checkbox"> Systems Thinking (understanding how your work impacts outcomes)</label>
+                <label><input type="checkbox"> Conflict Resolution (handling cancellations and payment issues professionally)</label>
+            </div>
+
+            <h3>Phone Best Practices</h3>
+            <div class="checklist">
+                <strong>Before Any Call:</strong>
+                <label><input type="checkbox"> Know the caller's name and use it during conversation</label>
+                <label><input type="checkbox"> Have clinic information readily available (hours, insurance accepted, providers)</label>
+                <label><input type="checkbox"> Use a professional greeting consistently</label>
+                <label><input type="checkbox"> Minimize background noise and distractions</label>
+                <label><input type="checkbox"> Keep a notepad and pen ready</label>
+                <label><input type="checkbox"> Smile while speaking (it carries in your tone)</label>
+            </div>
+
+            <div class="callout">
+                <strong>Response Time Standards:</strong>
+                <ul style="margin: 1rem 0 0 0;">
+                    <li>Answer by the third ring when possible</li>
+                    <li>If you must put a caller on hold, ask permission and provide estimated wait time</li>
+                    <li>Return all voicemails within one business day</li>
+                    <li>Respond to emails within one business day</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SCRIPTS SECTION -->
+        <section id="scripts" class="hidden">
+            <h2>Patient Interaction Scripts</h2>
+
+            <h3>Script 1: Initial Inquiry & New Patient Intake (Phone)</h3>
+            
+            <p><strong>OPENER:</strong></p>
+            <div class="script-box">
+                "Thank you for calling NeoLife Physical Therapy, this is [Your Name] speaking. How can I help you today?"
+            </div>
+
+            <p><strong>IF CALLING FOR FIRST TIME:</strong></p>
+            <div class="script-box">
+                <strong>Caller:</strong> "I'd like to schedule an appointment."<br><br>
+                <strong>You:</strong> "I'd be happy to help! To make sure I get all your information correct, are you a new patient with us, or have you seen us before?"
+            </div>
+
+            <p><strong>IF NEW PATIENT:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "Great, welcome! I'll need to gather some information. First, what brings you in today? What's causing you to seek physical therapy?"<br><br>
+                <em>[Listen and take notes. Be empathetic.]</em><br><br>
+                <strong>You:</strong> "Thank you for sharing that. A physical therapist will do a comprehensive evaluation to understand your condition. That initial appointment typically lasts about 60 minutes and includes assessment, treatment, and a plan we'll create together."<br><br>
+                <strong>You:</strong> "Before we schedule, I want to be transparent about our financial expectations upfront so there are no surprises. Are you coming in through an insurance plan, or will you be paying out of pocket?"
+            </div>
+
+            <p><strong>INSURANCE VERIFICATION - Critical Step:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "Perfect. I'll verify your coverage to give you accurate information. Can I get your insurance provider name and member ID? This is on your insurance card."<br><br>
+                <em>[Get insurance information and document it.]</em><br><br>
+                <strong>You:</strong> "Thank you. Let me verify your coverage and deductible. Give me just a moment..." <em>[Look up or note to verify after call]</em><br><br>
+                <strong>You:</strong> "Here's what I found: [Describe coverage]. Based on your plan, you'll likely have a copay of $[X] or a deductible of $[X] to meet. We'll discuss the exact cost after your evaluation, but this gives you an idea. Does that work for you?"
+            </div>
+
+            <p><strong>IF PATIENT CANNOT AFFORD OR BALKS AT COST:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "I completely understand cost is a concern. Here's what I can tell you: We offer payment plans so you don't have to pay everything upfront. Many patients use CareCredit or Sunbit to spread payments over several months with little to no interest. We can also discuss your specific situation at your first appointment if you'd like. The most important thing is getting you the care you need. Can we schedule you?"
+            </div>
+
+            <p><strong>SCHEDULING:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "Let's get you scheduled. What days and times work best for you? We have [list 3-4 options across different days/times]."<br><br>
+                <em>[Don't just say "what time works for you?" – offer specific options to reduce back-and-forth.]</em><br><br>
+                <strong>You:</strong> "Perfect, I've got you down for [Day, Date, Time] with [Clinician Name]. That's [X] days from now. Do you have transportation arranged? Parking is [describe parking situation]."
+            </div>
+
+            <p><strong>SETTING EXPECTATIONS - CRITICAL FOR COMPLIANCE:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "Here's what to expect: Please arrive 10 minutes early to check in. Bring your insurance card and photo ID. If you need to cancel or reschedule, we ask for at least 24 hours notice—cancellations with less notice or no-shows may incur a fee. [Describe your no-show policy]. We've found that patients who keep their appointments and follow through with their full treatment plan have the best outcomes."<br><br>
+                <strong>You:</strong> "I'm sending you a confirmation text/email with your appointment details and parking/directions. Is [phone number/email] the best way to reach you?"
+            </div>
+
+            <p><strong>CLOSING:</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "[Patient Name], we're really looking forward to helping you. If you have any questions before your appointment, please don't hesitate to call. Thanks for choosing NeoLife!"
+            </div>
+
+            <h3>Script 2: Handling Cancellations</h3>
+            
+            <div class="callout">
+                <strong>THIS IS CRITICAL FOR REDUCING NO-SHOWS.</strong> Your response to cancellation requests shapes future attendance.
+            </div>
+
+            <p><strong>SCENARIO: Patient Calls to Cancel Same Day or With Less Than 24 Hours Notice</strong></p>
+            <div class="script-box">
+                <strong>You:</strong> "Hi [Name], I see you have an appointment with us today/tomorrow. What's going on?"<br><br>
+                <strong>Patient:</strong> <em>[Gives reason—sick, busy, transportation, financial, forgot, etc.]</em><br><br>
+                <strong>YOU (IF VALID REASON—sickness, emergency):</strong><br>
+                "I completely understand. Health emergencies happen. Let's reschedule you. When can you get back in? I want to make sure we find a time you'll actually be able to make."<br><br>
+                <strong>YOU (IF OPTIONAL—work, not feeling motivated, unsure):</strong><br>
+                "I understand you're busy. Here's why I'm going to push back a little: We've scheduled time for you. Your physical therapist has blocked their schedule. And honestly, patients who keep consistent appointments see results 3-4 times faster than those who cancel and reschedule. You're just getting started—this is when consistency matters most. Can you make it happen? What would help?"<br><br>
+                <strong>FINAL RESPONSE:</strong><br>
+                "[Patient Name], we're really looking forward to helping you. If you need to cancel or reschedule, we ask for at least 24 hours notice. Cancellations with less notice incur a $35 fee. That helps us respect everyone's time—staff and other patients. Does that make sense?"
+            </div>
+
+            <h3>Script 3: Confirming Appointments (Proactive No-Show Prevention)</h3>
+            
+            <div class="key-point">
+                <strong>TIMING:</strong> Send automated text reminder 48 hours before appointment. Send second reminder 24 hours before. Call 24 hours before if no confirmation.
+            </div>
+
+            <div class="script-box">
+                <strong>SAMPLE TEXT REMINDER:</strong><br><br>
+                "Hi [Name]! Quick reminder: You have PT at NeoLife TOMORROW ([Day], [Date] at [Time]). Address: [Address]. Arrive 10 min early. Reply 'C' to confirm or call us if you need to reschedule. [Clinic Phone]"
+            </div>
+
+            <div class="script-box">
+                <strong>IF PATIENT DOESN'T CONFIRM - Call 24 hours before:</strong><br><br>
+                <strong>You:</strong> "Hi [Name], I'm calling to confirm you're still coming in tomorrow at [Time]. Can I expect to see you?"<br><br>
+                <strong>IF YES:</strong> "Perfect, thanks for confirming. Just a reminder, bring your insurance card and photo ID, arrive 10 minutes early, and we're located [address/parking details]. See you tomorrow!"<br><br>
+                <strong>IF NO OR UNCERTAIN:</strong> "Got it. What's going on?" <em>[Use Script 2 logic to either reschedule or understand barriers.]</em>
+            </div>
+        </section>
+
+        <!-- PROCEDURES SECTION -->
+        <section id="procedures" class="hidden">
+            <h2>Standard Procedures & Systems</h2>
+
+            <h3>In-Person Greeting Protocol</h3>
+            <div class="callout">
+                <strong>FIRST IMPRESSION MATTERS:</strong>
+                <ul style="margin: 1rem 0 0 0;">
+                    <li>Greet patients within 2 minutes of arrival</li>
+                    <li>Stand up if possible (shows respect)</li>
+                    <li>Use their name</li>
+                    <li>Make eye contact and smile genuinely</li>
+                    <li>Your tone should match: professional + warm + competent</li>
+                </ul>
+            </div>
+
+            <p><strong>GREETING SCRIPT:</strong></p>
+            <div class="script-box">
+                "Hi [Patient Name]! Welcome in. How are you doing today? Come on up to the desk—let me get you checked in."
+            </div>
+
+            <h3>Financial Check-In Protocol</h3>
+            <p><strong>TIMING:</strong> Conduct financial discussion at check-in for new patients and at periodic intervals for existing patients (every 6 months or when coverage changes).</p>
+
+            <div class="script-box">
+                <strong>SCRIPT FOR NEW PATIENT FINANCIAL CONSULTATION:</strong><br><br>
+                <strong>You:</strong> "Before you head back with [Clinician Name], I want to make sure we've covered the financial side so there aren't any surprises. I checked your insurance earlier—can we review what you owe?"<br><br>
+                <strong>Patient:</strong> <em>[Responds]</em><br><br>
+                <strong>You:</strong> "Your insurance shows [Describe: copay per visit / deductible / coinsurance %]. That means for your initial evaluation, you'll likely owe [X amount] today. And for follow-up visits, it will be [Y amount] each. Does that sound clear?"
+            </div>
+
+            <h3>Insurance Verification Process</h3>
+            <p><strong>PRE-APPOINTMENT VERIFICATION (Within 24 Hours of Scheduling):</strong></p>
+            <div class="checklist">
+                <strong>STEPS:</strong>
+                <label><input type="checkbox"> Obtain insurance information (carrier name, member ID, group number, DOB)</label>
+                <label><input type="checkbox"> Call insurance carrier or use online portal</label>
+                <label><input type="checkbox"> Verify patient is active/eligible</label>
+                <label><input type="checkbox"> Confirm physical therapy is covered</label>
+                <label><input type="checkbox"> Identify deductible (how much patient owes before insurance starts paying)</label>
+                <label><input type="checkbox"> Identify copay per visit</label>
+                <label><input type="checkbox"> Identify coinsurance % (e.g., patient pays 20% after deductible)</label>
+                <label><input type="checkbox"> Identify maximum therapy visits per year (visit limits)</label>
+                <label><input type="checkbox"> Identify referral requirement (does PT require MD referral?)</label>
+                <label><input type="checkbox"> Document findings in patient record</label>
+                <label><input type="checkbox"> Call or email patient with estimated copay/responsibility</label>
+            </div>
+
+            <h3>Payment Options to Offer</h3>
+            <ol>
+                <li><strong>Copay at Each Visit (Standard)</strong> - Patient pays copay at check-in each visit</li>
+                <li><strong>Payment Plan (In-House)</strong> - For patients with high deductibles or balance billing</li>
+                <li><strong>CareCredit</strong> - Medical credit card with 0% APR options</li>
+                <li><strong>Sunbit / GreenSky</strong> - Similar medical financing options</li>
+                <li><strong>Sliding Scale / Uninsured Discount</strong> - If your clinic offers this option</li>
+            </ol>
+
+            <div class="script-box">
+                <strong>HOW TO PRESENT PAYMENT OPTIONS:</strong><br><br>
+                "I know the cost is a consideration. Here's what I want to tell you: We have options. One, you can do a payment plan with us where you spread it over a few months. Two, CareCredit is a medical credit card that often has 0% interest for the first 6-12 months if you pay it off. Three, NeoLife offers [other option]. The goal is getting you care without financial stress. Which option sounds best to you?"
+            </div>
+
+            <h3>Documentation Standards</h3>
+            <p><strong>Every patient interaction should be documented in your EMR/scheduling system. At minimum, capture:</strong></p>
+
+            <h4>New Patient Call:</h4>
+            <ul>
+                <li>Contact date and time</li>
+                <li>Reason for visit (chief complaint)</li>
+                <li>Insurance carrier and member ID</li>
+                <li>Deductible and copay amount discussed</li>
+                <li>Appointment scheduled (date, time, clinician)</li>
+                <li>Expectations reviewed (cancellation policy, commitment to full treatment plan)</li>
+                <li>Reminder method confirmed (text/email/phone)</li>
+            </ul>
+
+            <h4>Appointment Cancellation:</h4>
+            <ul>
+                <li>Reason for cancellation</li>
+                <li>Who initiated (patient or staff)</li>
+                <li>Cancellation made with 24+ hours notice or less</li>
+                <li>New appointment scheduled (if rescheduled)</li>
+                <li>Any fee applied</li>
+            </ul>
+
+            <h4>Payment:</h4>
+            <ul>
+                <li>Amount paid</li>
+                <li>Payment method (cash, card, check)</li>
+                <li>Balance remaining (if any)</li>
+                <li>Payment plan discussed (if applicable)</li>
+            </ul>
+
+            <h3>Common Challenges & Scripts</h3>
+
+            <h4>Challenge: "I Can't Afford This"</h4>
+            <div class="script-box">
+                <strong>You:</strong> "I hear you. I know cost matters. Here's what I want you to know: We have payment options. And honestly, getting treatment now and getting better is often cheaper than waiting—you might end up needing surgery, or your condition could get worse. Let's talk about options. What would make this work for you?"<br><br>
+                <em>[Offer payment plan, CareCredit, sliding scale if available.]</em><br><br>
+                <strong>You:</strong> "I really think this investment will pay off for you. You in?"
+            </div>
+
+            <h4>Challenge: "I Don't Have Time for This"</h4>
+            <div class="script-box">
+                <strong>You:</strong> "I get it—life is busy. Here's the reality though: PT doesn't work if we skip around. It's like exercise—you can't work out once a month and get fit. You've got to do it regularly. What if we scheduled your appointments at a time that's more protected? [Offer early morning, lunch, early evening]. Would one of those times work better? I want to find a time you'll actually keep."
+            </div>
+
+            <h4>Challenge: Patient Arrives Late</h4>
+            <div class="script-box">
+                <strong>You:</strong> "[Name], glad you made it. I know traffic happens. Just a heads up—we have limited time before [next patient/closing], so [Clinician Name] may need to shorten the session slightly. Let me get you checked in quickly. Go ahead and we'll get you back."<br><br>
+                <em>[Don't make them feel bad, but note in system: "Patient arrived 15 minutes late." This helps identify patterns.]</em>
+            </div>
+
+            <h3>Monthly Metrics to Track</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Description</th>
+                        <th>Goal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>New Patient Inquiry-to-Scheduling Rate</td>
+                        <td>What % of inquiries actually schedule?</td>
+                        <td>&gt;80%</td>
+                    </tr>
+                    <tr>
+                        <td>Insurance Verification Accuracy</td>
+                        <td>What % of verified benefits match actual billing?</td>
+                        <td>&gt;95%</td>
+                    </tr>
+                    <tr>
+                        <td>No-Show Rate</td>
+                        <td>What % of scheduled appointments are no-shows?</td>
+                        <td>&lt;10%</td>
+                    </tr>
+                    <tr>
+                        <td>Cancellation Rate</td>
+                        <td>What % of appointments are cancelled?</td>
+                        <td>&lt;15%</td>
+                    </tr>
+                    <tr>
+                        <td>Same-Day Cancellations</td>
+                        <td>What % are less than 24 hours?</td>
+                        <td>&lt;5%</td>
+                    </tr>
+                    <tr>
+                        <td>Payment Collection Rate</td>
+                        <td>What % of patient responsibility is collected at time of service?</td>
+                        <td>&gt;85%</td>
+                    </tr>
+                    <tr>
+                        <td>Patient Satisfaction (Front Desk)</td>
+                        <td>What % rate front desk interaction as "excellent"?</td>
+                        <td>&gt;90%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- TEST SECTION -->
+        <section id="test" class="hidden">
+            <h2>Post-Training Competency Assessment</h2>
+            
+            <div class="callout">
+                <strong>INSTRUCTIONS:</strong> This assessment measures your understanding of key NeoLife front desk procedures. You must score at least 80% (24 out of 30 questions correct) to demonstrate competency. You have one attempt. Select the best answer for each question.
+            </div>
+
+            <form id="testForm">
+                <!-- Question 1 -->
+                <div class="test-question">
+                    <div class="question-number">Question 1 of 30</div>
+                    <div class="question-text">What is the primary goal of the NeoLife front desk role?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q1" value="a"> <label>To schedule appointments and process payments</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q1" value="b"> <label>To create a positive first impression, optimize revenue, ensure patient compliance, and improve clinical efficiency</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q1" value="c"> <label>To answer phones and greet patients</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q1" value="d"> <label>To verify insurance only</label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="test-question">
+                    <div class="question-number">Question 2 of 30</div>
+                    <div class="question-text">How should you answer the phone at NeoLife?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q2" value="a"> <label>"Hello?"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q2" value="b"> <label>"Thank you for calling NeoLife Physical Therapy, this is [Your Name] speaking. How can I help you today?"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q2" value="c"> <label>"NeoLife, hold please"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q2" value="d"> <label>"What do you need?"</label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="test-question">
+                    <div class="question-number">Question 3 of 30</div>
+                    <div class="question-text">What is the standard response time for returning voicemails?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q3" value="a"> <label>Within 3 hours</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q3" value="b"> <label>Within 24 hours</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q3" value="c"> <label>Within one week</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q3" value="d"> <label>By next business day</label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="test-question">
+                    <div class="question-number">Question 4 of 30</div>
+                    <div class="question-text">When should you verify insurance information for a new patient?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q4" value="a"> <label>At their appointment</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q4" value="b"> <label>Within 24 hours of scheduling</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q4" value="c"> <label>After they've been seen by the clinician</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q4" value="d"> <label>Only if they have insurance</label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="test-question">
+                    <div class="question-number">Question 5 of 30</div>
+                    <div class="question-text">What information must you ALWAYS communicate to a new patient before scheduling?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q5" value="a"> <label>Their appointment time only</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q5" value="b"> <label>Financial expectations, cancellation policy, commitment to full course of care, and appointment expectations</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q5" value="c"> <label>Payment method options only</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q5" value="d"> <label>Provider names only</label>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="test-question">
+                    <div class="question-number">Question 6 of 30</div>
+                    <div class="question-text">A patient calls to cancel their appointment 2 hours before they're scheduled. What should you do?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q6" value="a"> <label>Accept the cancellation immediately without questions</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q6" value="b"> <label>Ask why they're cancelling, try to keep the appointment if possible, inform them of the cancellation fee for less than 24 hours notice, and reschedule if necessary</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q6" value="c"> <label>Tell them they'll be charged a fee and hang up</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q6" value="d"> <label>Immediately block them from future appointments</label>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="test-question">
+                    <div class="question-number">Question 7 of 30</div>
+                    <div class="question-text">What is NeoLife's no-show fee policy?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q7" value="a"> <label>$15</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q7" value="b"> <label>$35</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q7" value="c"> <label>$50</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q7" value="d"> <label>[Your clinic's specific policy - to be customized]</label>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="test-question">
+                    <div class="question-number">Question 8 of 30</div>
+                    <div class="question-text">How many appointment reminders should be sent to patients before their appointment?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q8" value="a"> <label>One the day before</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q8" value="b"> <label>Two—48 hours and 24 hours before appointment</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q8" value="c"> <label>Three—72, 48, and 24 hours before</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q8" value="d"> <label>Only if requested by the patient</label>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="test-question">
+                    <div class="question-number">Question 9 of 30</div>
+                    <div class="question-text">A patient says they can't afford PT. What should you do?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q9" value="a"> <label>Tell them PT is only for wealthy patients and hang up</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q9" value="b"> <label>Explain payment options (payment plans, CareCredit, sliding scale), emphasize the benefit of getting care now, and ask what would make it work</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q9" value="c"> <label>Reduce their copay without manager approval</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q9" value="d"> <label>Immediately schedule them without discussing payment</label>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="test-question">
+                    <div class="question-number">Question 10 of 30</div>
+                    <div class="question-text">When greeting a patient in person, what should you do within the first 2 minutes?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q10" value="a"> <label>Give them a clipboard to fill out</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q10" value="b"> <label>Stand up, use their name, make eye contact, smile, and greet them warmly</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q10" value="c"> <label>Ask them to wait while you finish what you're doing</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q10" value="d"> <label>Hand them an insurance form</label>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="test-question">
+                    <div class="question-number">Question 11 of 30</div>
+                    <div class="question-text">What is the goal of setting clear expectations at scheduling?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q11" value="a"> <label>To discourage patients from coming</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q11" value="b"> <label>To reduce cancellations, no-shows, and payment surprises while improving compliance</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q11" value="c"> <label>To make patients feel unwelcome</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q11" value="d"> <label>To charge them more money</label>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="test-question">
+                    <div class="question-number">Question 12 of 30</div>
+                    <div class="question-text">When offering appointment times to a patient, what should you do?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q12" value="a"> <label>Ask "What time works for you?" and wait for their response</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q12" value="b"> <label>Offer 3-4 specific time options across different days</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q12" value="c"> <label>Tell them what time they must come in</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q12" value="d"> <label>Offer only one time option</label>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="test-question">
+                    <div class="question-number">Question 13 of 30</div>
+                    <div class="question-text">What key information should patients bring to their first appointment?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q13" value="a"> <label>Just their name</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q13" value="b"> <label>Insurance card and photo ID</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q13" value="c"> <label>Cash only</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q13" value="d"> <label>Medical records from all previous providers</label>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="test-question">
+                    <div class="question-number">Question 14 of 30</div>
+                    <div class="question-text">What should you do if a patient's insurance verification shows "No coverage for PT"?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q14" value="a"> <label>Don't tell the patient and bill them later</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q14" value="b"> <label>Immediately inform the patient and discuss self-pay rates and payment options</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q14" value="c"> <label>Schedule them anyway and figure it out later</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q14" value="d"> <label>Cancel the appointment without speaking to the patient</label>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="test-question">
+                    <div class="question-number">Question 15 of 30</div>
+                    <div class="question-text">What is the best way to handle a patient who is upset about their bill?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q15" value="a"> <label>Argue and defend the charge</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q15" value="b"> <label>Listen fully, empathize, explain the bill, offer solutions (payment plan, CareCredit), and escalate if necessary</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q15" value="c"> <label>Immediately waive the charge</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q15" value="d"> <label>Refer them to a competitor</label>
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="test-question">
+                    <div class="question-number">Question 16 of 30</div>
+                    <div class="question-text">A patient has missed 2 appointments in the last month. What should you do?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q16" value="a"> <label>Immediately discharge them from the clinic</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q16" value="b"> <label>Call and ask if they're still interested in PT, identify barriers, and discuss a schedule that works better</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q16" value="c"> <label>Charge them double fees</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q16" value="d"> <label>Ignore the pattern</label>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="test-question">
+                    <div class="question-number">Question 17 of 30</div>
+                    <div class="question-text">Which of the following is NOT a key competency for the NeoLife front desk role?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q17" value="a"> <label>Professional communication</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q17" value="b"> <label>Performing clinical evaluations</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q17" value="c"> <label>Conflict resolution</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q17" value="d"> <label>Attention to detail</label>
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="test-question">
+                    <div class="question-number">Question 18 of 30</div>
+                    <div class="question-text">What should you document when a patient cancels an appointment?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q18" value="a"> <label>Nothing—just remove it from the schedule</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q18" value="b"> <label>Reason for cancellation, who initiated it, whether it was 24+ hours or less, new appointment if rescheduled, and fees applied</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q18" value="c"> <label>Only if they're a "problem patient"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q18" value="d"> <label>The patient's name only</label>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="test-question">
+                    <div class="question-number">Question 19 of 30</div>
+                    <div class="question-text">What is the ideal monthly no-show rate goal for NeoLife?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q19" value="a"> <label>Less than 25%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q19" value="b"> <label>Less than 10%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q19" value="c"> <label>Less than 30%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q19" value="d"> <label>No-shows don't matter</label>
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="test-question">
+                    <div class="question-number">Question 20 of 30</div>
+                    <div class="question-text">What is the ideal payment collection rate goal for patient responsibility?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q20" value="a"> <label>50%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q20" value="b"> <label>Greater than 85%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q20" value="c"> <label>30%</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q20" value="d"> <label>Collection doesn't matter</label>
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="test-question">
+                    <div class="question-number">Question 21 of 30</div>
+                    <div class="question-text">What payment options should you offer patients at NeoLife? (Select all that apply)</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q21" value="a"> <label>Only cash payments</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q21" value="b"> <label>In-house payment plans, CareCredit, Sunbit, and other financing options</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q21" value="c"> <label>Cryptocurrency only</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q21" value="d"> <label>No payment options—pay everything upfront</label>
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="test-question">
+                    <div class="question-number">Question 22 of 30</div>
+                    <div class="question-text">When a patient calls claiming they "just want to try one visit," what should you say?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q22" value="a"> <label>"Fine, come in whenever and we'll see."</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q22" value="b"> <label>"One visit is a great start, but I recommend committing to at least your first 3 appointments. Most patients feel relief after 2-3 visits. Then we can talk about moving forward."</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q22" value="c"> <label>"You have to commit to 12 visits minimum or we won't see you."</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q22" value="d"> <label>"PT doesn't work—don't bother coming."</label>
+                    </div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="test-question">
+                    <div class="question-number">Question 23 of 30</div>
+                    <div class="question-text">What should you do if a patient arrives 15 minutes late for their appointment?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q23" value="a"> <label>Turn them away and charge them a late fee</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q23" value="b"> <label>Greet them warmly, acknowledge the delay professionally, inform them the session may be shortened, and note the pattern in their record</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q23" value="c"> <label>Pretend you didn't see them arrive late</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q23" value="d"> <label>Complain to other staff members loudly</label>
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="test-question">
+                    <div class="question-number">Question 24 of 30</div>
+                    <div class="question-text">What is a key principle for reducing patient no-shows and cancellations?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q24" value="a"> <label>Do nothing—people will show up if they want to</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q24" value="b"> <label>Set clear expectations, send automated reminders (48h and 24h prior), call to confirm 24 hours before, and gently hold patients accountable</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q24" value="c"> <label>Threaten patients with large fees</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q24" value="d"> <label>Don't schedule patients more than one week in advance</label>
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="test-question">
+                    <div class="question-number">Question 25 of 30</div>
+                    <div class="question-text">When should you conduct the financial discussion with a new patient?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q25" value="a"> <label>After their treatment is complete</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q25" value="b"> <label>During initial phone call and again at in-person check-in before they see the clinician</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q25" value="c"> <label>Never—let billing handle it</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q25" value="d"> <label>Only if they ask about cost</label>
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="test-question">
+                    <div class="question-number">Question 26 of 30</div>
+                    <div class="question-text">What is the key message to communicate about attendance and consistency?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q26" value="a"> <label>"Come whenever you feel like it"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q26" value="b"> <label>"PT works best with consistent attendance. Patients who keep regular appointments improve 3-4 times faster than those who skip. Missing sessions extends recovery time."</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q26" value="c"> <label>"Attendance doesn't matter"</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q26" value="d"> <label>"You're wasting your time with PT"</label>
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="test-question">
+                    <div class="question-number">Question 27 of 30</div>
+                    <div class="question-text">What information is essential to capture during insurance verification?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q27" value="a"> <label>Just the patient's name</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q27" value="b"> <label>Carrier name, member ID, deductible, copay, coinsurance %, visit limits, referral requirements, and coverage status</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q27" value="c"> <label>Only if they ask for it</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q27" value="d"> <label>Phone number only</label>
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="test-question">
+                    <div class="question-number">Question 28 of 30</div>
+                    <div class="question-text">When should payment be collected from patients?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q28" value="a"> <label>Send them a bill later</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q28" value="b"> <label>At check-in, during the appointment—not after</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q28" value="c"> <label>Only if they mention payment</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q28" value="d"> <label>Never collect payment from new patients</label>
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="test-question">
+                    <div class="question-number">Question 29 of 30</div>
+                    <div class="question-text">What should you do if a patient question is beyond your scope (e.g., clinical questions)?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q29" value="a"> <label>Try to answer it yourself even if you're unsure</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q29" value="b"> <label>Acknowledge the question, explain it's for the clinician, and escalate immediately to the appropriate staff member</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q29" value="c"> <label>Ignore the question</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q29" value="d"> <label>Refer them to a different clinic</label>
+                    </div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="test-question">
+                    <div class="question-number">Question 30 of 30</div>
+                    <div class="question-text">What is the primary purpose of post-training testing?</div>
+                    <div class="answer-option">
+                        <input type="radio" name="q30" value="a"> <label>To punish employees who don't know the material</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q30" value="b"> <label>To measure your understanding of NeoLife procedures and ensure competency before working independently</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q30" value="c"> <label>To waste your time</label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" name="q30" value="d"> <label>Tests don't matter</label>
+                    </div>
+                </div>
+
+                <button type="button" onclick="submitTest()">Submit Test</button>
+            </form>
+
+            <div id="resultsSection" class="hidden"></div>
+        </section>
+
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'b', q2: 'b', q3: 'b', q4: 'b', q5: 'b',
+            q6: 'b', q7: 'b', q8: 'b', q9: 'b', q10: 'b',
+            q11: 'b', q12: 'b', q13: 'b', q14: 'b', q15: 'b',
+            q16: 'b', q17: 'b', q18: 'b', q19: 'b', q20: 'b',
+            q21: 'b', q22: 'b', q23: 'b', q24: 'b', q25: 'b',
+            q26: 'b', q27: 'b', q28: 'b', q29: 'b', q30: 'b'
+        };
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update nav buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function submitTest() {
+            const form = document.getElementById('testForm');
+            let score = 0;
+            let answered = 0;
+
+            // Check answers
+            for (let i = 1; i <= 30; i++) {
+                const questionName = 'q' + i;
+                const selectedAnswer = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedAnswer) {
+                    answered++;
+                    if (selectedAnswer.value === correctAnswers[questionName]) {
+                        score++;
+                    }
+                }
+            }
+
+            // Check if all questions answered
+            if (answered < 30) {
+                alert('Please answer all 30 questions before submitting.');
+                return;
+            }
+
+            // Display results
+            const percentage = Math.round((score / 30) * 100);
+            const passed = percentage >= 80;
+
+            const resultsHTML = `
+                <div class="results-box ${passed ? '' : 'failed'}">
+                    <h3>${passed ? '✓ PASSED' : '✗ NEEDS IMPROVEMENT'}</h3>
+                    <div class="score-display">${percentage}%</div>
+                    <p><strong>You answered ${score} out of 30 questions correctly.</strong></p>
+                    ${passed ? 
+                        '<p style="margin-top: 1rem; font-size: 1.1rem;">Congratulations! You have demonstrated competency in NeoLife front desk procedures. You are cleared to begin working independently. Continue to reference this manual as needed for guidance on specific scenarios.</p>' 
+                        : 
+                        '<p style="margin-top: 1rem; font-size: 1.1rem;">You need a score of at least 80% to demonstrate competency. Please review the training manual again, focusing on the areas where you had difficulty. Your manager will schedule a follow-up review. A second test attempt will be available after retraining.</p>'
+                    }
+                    <button onclick="location.reload()" style="margin-top: 2rem;">Start Over</button>
+                </div>
+            `;
+
+            document.getElementById('resultsSection').innerHTML = resultsHTML;
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('testForm').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // Show cover page on load
+        window.addEventListener('load', () => {
+            showSection('cover');
+        });
+    </script>
+
+</body>
+</html>
